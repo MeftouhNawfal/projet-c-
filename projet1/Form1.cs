@@ -42,5 +42,27 @@ namespace projet1
             }
             cnx.Close();
         }
+
+        private void btnAjouter_Click(object sender, EventArgs e)
+        {
+            SqlConnection cnx = new SqlConnection();
+            cnx.ConnectionString = "Data Source=DESKTOP-CFN95FE\\SQLEXPRESS;Initial Catalog=TEST;Integrated Security=True";
+            string query = "INSERT INTO Personnes (Nom, Prenom, Telephone) VALUES (@Nom, @Prenom, @Telephone)";
+            SqlCommand cmd = new SqlCommand(query, cnx);
+            cmd.Parameters.AddWithValue("@Nom", inputNom.Text);
+            cmd.Parameters.AddWithValue("@Prenom", inputPrenom.Text);
+            cmd.Parameters.AddWithValue("@Telephone", inputTelephone.Text);
+            cnx.Open();
+            int rowsAffected = cmd.ExecuteNonQuery();
+            button2_Click(sender, e);
+            if (rowsAffected > 0)
+            {
+                MessageBox.Show("Enregistrement ajoute avec succes");
+            }
+            else
+            {
+                MessageBox.Show("Echec de l'ajout de l'enregistrement");
+            }
+        }
     }
 }
